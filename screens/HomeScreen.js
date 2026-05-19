@@ -7,6 +7,7 @@ import {
   ScrollView,
 } from 'react-native';
 import { HeaderBar } from '../components/HeaderBar';
+import theme from '../utils/theme';
 
 export const HomeScreen = ({ navigation }) => {
   const menuItems = [

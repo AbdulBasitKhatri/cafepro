@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import { HeaderBar } from '../components/HeaderBar';
 import { getItems, saveOrder } from '../utils/storage';
+import theme from '../utils/theme';
 
 export const NewOrderScreen = ({ navigation }) => {
   const [items, setItems] = useState([]);
@@ -249,12 +250,12 @@ const styles = StyleSheet.create({
   },
   menuItem: {
     width: '48%',
-    backgroundColor: '#fff',
+    backgroundColor: theme.colors.card,
     borderRadius: 8,
     padding: 10,
     marginBottom: 10,
     borderLeftWidth: 4,
-    borderLeftColor: '#8B4513',
+    borderLeftColor: theme.colors.primary,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.1,
@@ -290,7 +291,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 5,
     right: 5,
-    backgroundColor: '#FF6B6B',
+    backgroundColor: theme.colors.primaryDark,
     borderRadius: 12,
     width: 24,
     height: 24,
@@ -348,7 +349,7 @@ const styles = StyleSheet.create({
   cartItemTotal: {
     fontSize: 12,
     fontWeight: 'bold',
-    color: '#8B4513',
+    color: theme.colors.primary,
     minWidth: 50,
     textAlign: 'right',
   },
@@ -378,7 +379,7 @@ const styles = StyleSheet.create({
     color: '#8B4513',
   },
   checkoutButton: {
-    backgroundColor: '#4CAF50',
+    backgroundColor: theme.colors.primary,
     paddingVertical: 12,
     borderRadius: 8,
     alignItems: 'center',

@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { HeaderBar } from '../components/HeaderBar';
 import { generateReceipt, formatCurrency } from '../utils/receipt';
+import theme from '../utils/theme';
 
 export const ReceiptScreen = ({ navigation, route }) => {
   const { order, receipt } = route.params;
@@ -160,7 +161,7 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   receiptCard: {
-    backgroundColor: '#fff',
+    backgroundColor: theme.colors.card,
     borderRadius: 8,
     padding: 20,
     shadowColor: '#000',
@@ -176,7 +177,7 @@ const styles = StyleSheet.create({
   receiptTitle: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#8B4513',
+    color: theme.colors.primary,
   },
   receiptSubtitle: {
     fontSize: 14,
@@ -262,7 +263,7 @@ const styles = StyleSheet.create({
   totalValue: {
     fontSize: 13,
     fontWeight: 'bold',
-    color: '#8B4513',
+    color: theme.colors.primary,
   },
   footer: {
     alignItems: 'center',

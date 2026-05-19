@@ -6,6 +6,7 @@ import {
   StyleSheet,
   FlatList,
 } from 'react-native';
+import theme from '../utils/theme';
 
 export const OrderHistoryItem = ({ order, onViewDetails }) => {
   const date = new Date(order.timestamp);
@@ -67,12 +68,12 @@ const styles = StyleSheet.create({
     paddingBottom: 20,
   },
   orderCard: {
-    backgroundColor: '#fff',
+    backgroundColor: theme.colors.card,
     borderRadius: 8,
     padding: 15,
     marginBottom: 12,
     borderLeftWidth: 4,
-    borderLeftColor: '#8B4513',
+    borderLeftColor: theme.colors.primary,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
@@ -117,7 +118,7 @@ const styles = StyleSheet.create({
   total: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#8B4513',
+    color: theme.colors.primary,
   },
   arrow: {
     fontSize: 18,

@@ -5,10 +5,11 @@ import {
   TouchableOpacity,
   StyleSheet,
 } from 'react-native';
+import theme from '../utils/theme';
 
 export const HeaderBar = ({ title, subtitle }) => {
   return (
-    <View style={styles.header}>
+    <View style={[styles.header, { backgroundColor: theme.colors.primary }]}> 
       <View>
         <Text style={styles.title}>{title}</Text>
         {subtitle && <Text style={styles.subtitle}>{subtitle}</Text>}
@@ -19,7 +20,7 @@ export const HeaderBar = ({ title, subtitle }) => {
 
 export const FloatingButton = ({ onPress, label = '+' }) => {
   return (
-    <TouchableOpacity style={styles.fab} onPress={onPress}>
+    <TouchableOpacity style={[styles.fab, { backgroundColor: theme.colors.primaryDark }]} onPress={onPress}>
       <Text style={styles.fabText}>{label}</Text>
     </TouchableOpacity>
   );
@@ -40,7 +41,7 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontSize: 12,
-    color: '#e6d5c8',
+    color: '#ffe6f3',
     marginTop: 4,
   },
   fab: {

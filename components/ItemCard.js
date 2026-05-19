@@ -6,6 +6,7 @@ import {
   StyleSheet,
   Alert,
 } from 'react-native';
+import theme from '../utils/theme';
 
 export const ItemCard = ({ item, onEdit, onDelete, onUpdateStock }) => {
   return (
@@ -50,12 +51,12 @@ export const ItemCard = ({ item, onEdit, onDelete, onUpdateStock }) => {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#fff',
+    backgroundColor: theme.colors.card,
     borderRadius: 8,
     padding: 15,
     marginBottom: 12,
     borderLeftWidth: 4,
-    borderLeftColor: '#8B4513',
+    borderLeftColor: theme.colors.primary,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
@@ -83,8 +84,8 @@ const styles = StyleSheet.create({
     borderRadius: 4,
   },
   stockLow: {
-    backgroundColor: '#ffe6e6',
-    color: '#d32f2f',
+    backgroundColor: '#ffe6f0',
+    color: theme.colors.danger,
   },
   details: {
     marginBottom: 12,
@@ -94,7 +95,7 @@ const styles = StyleSheet.create({
   price: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#8B4513',
+    color: theme.colors.primary,
   },
   category: {
     fontSize: 12,
@@ -112,13 +113,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   editButton: {
-    backgroundColor: '#2196F3',
+    backgroundColor: theme.colors.accent,
   },
   stockButton: {
-    backgroundColor: '#FF9800',
+    backgroundColor: theme.colors.warning,
   },
   deleteButton: {
-    backgroundColor: '#f44336',
+    backgroundColor: theme.colors.danger,
   },
   buttonText: {
     color: '#fff',
