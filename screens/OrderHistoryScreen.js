@@ -9,6 +9,7 @@ import { HeaderBar } from '../components/HeaderBar';
 import { OrderHistoryList } from '../components/OrderHistoryItem';
 import { getOrders } from '../utils/storage';
 import { generateReceipt } from '../utils/receipt';
+import theme from '../utils/theme';
 
 export const OrderHistoryScreen = ({ navigation }) => {
   const [orders, setOrders] = useState([]);
@@ -58,6 +59,6 @@ export const OrderHistoryScreen = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: theme.colors.background,
   },
 });

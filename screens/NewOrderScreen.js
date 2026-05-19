@@ -7,6 +7,7 @@ import {
   FlatList,
   Alert,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { HeaderBar } from '../components/HeaderBar';
 import { getItems, saveOrder } from '../utils/storage';
 import theme from '../utils/theme';
@@ -113,17 +114,19 @@ export const NewOrderScreen = ({ navigation }) => {
       </View>
       <View style={styles.cartItemControl}>
         <TouchableOpacity
+          style={styles.controlButtonWrapper}
           onPress={() => updateCartQuantity(item.id, item.cartQuantity - 1)}
           disabled={loading}
         >
-          <Text style={styles.controlButton}>−</Text>
+          <Ionicons name="remove" size={16} color={theme.colors.text} />
         </TouchableOpacity>
         <Text style={styles.cartQuantity}>{item.cartQuantity}</Text>
         <TouchableOpacity
+          style={styles.controlButtonWrapper}
           onPress={() => updateCartQuantity(item.id, item.cartQuantity + 1)}
           disabled={loading}
         >
-          <Text style={styles.controlButton}>+</Text>
+          <Ionicons name="add" size={16} color={theme.colors.text} />
         </TouchableOpacity>
       </View>
       <Text style={styles.cartItemTotal}>
@@ -132,8 +135,9 @@ export const NewOrderScreen = ({ navigation }) => {
       <TouchableOpacity
         onPress={() => removeFromCart(item.id)}
         disabled={loading}
+        style={styles.removeButtonWrapper}
       >
-        <Text style={styles.removeButton}>✕</Text>
+        <Ionicons name="close" size={20} color={theme.colors.danger} />
       </TouchableOpacity>
     </View>
   );
@@ -145,15 +149,16 @@ export const NewOrderScreen = ({ navigation }) => {
         style={[
           styles.menuItem,
           item.quantity === 0 && styles.menuItemDisabled,
+          inCart && styles.menuItemActive,
         ]}
         onPress={() => addToCart(item)}
         disabled={item.quantity === 0 || loading}
       >
         <View style={styles.menuItemContent}>
-          <Text style={styles.menuItemName}>{item.name}</Text>
+          <Text style={styles.menuItemName} numberOfLines={1}>{item.name}</Text>
           <View style={styles.menuItemBottom}>
             <Text style={styles.menuItemPrice}>Rs. {item.price.toFixed(2)}</Text>
-            <Text style={styles.menuItemStock}>
+            <Text style={[styles.menuItemStock, item.quantity === 0 && { color: theme.colors.danger }]}>
               {item.quantity === 0 ? 'Out of stock' : `Stock: ${item.quantity}`}
             </Text>
           </View>
@@ -169,7 +174,7 @@ export const NewOrderScreen = ({ navigation }) => {
 
   return (
     <View style={styles.container}>
-      <HeaderBar title="New Order" subtitle={`Items: ${cart.length}`} />
+      <HeaderBar title="New Order" subtitle={`Items in cart: ${cart.length}`} />
 
       <View style={styles.content}>
         <View style={styles.menuSection}>
@@ -180,19 +185,21 @@ export const NewOrderScreen = ({ navigation }) => {
             keyExtractor={(item) => item.id}
             columnWrapperStyle={styles.menuGrid}
             numColumns={2}
-            scrollEnabled={false}
+            showsVerticalScrollIndicator={false}
           />
         </View>
 
         {cart.length > 0 && (
           <View style={styles.cartSection}>
-            <Text style={styles.sectionTitle}>Cart</Text>
-            <FlatList
-              data={cart}
-              renderItem={({ item }) => <CartItem item={item} />}
-              keyExtractor={(item) => item.id}
-              scrollEnabled={false}
-            />
+            <Text style={styles.sectionTitle}>Cart Summary</Text>
+            <View style={styles.cartListContainer}>
+              <FlatList
+                data={cart}
+                renderItem={({ item }) => <CartItem item={item} />}
+                keyExtractor={(item) => item.id}
+                showsVerticalScrollIndicator={true}
+              />
+            </View>
 
             <View style={styles.cartSummary}>
               <Text style={styles.totalLabel}>Total:</Text>
@@ -209,6 +216,7 @@ export const NewOrderScreen = ({ navigation }) => {
               <Text style={styles.checkoutButtonText}>
                 {loading ? 'Processing...' : 'Checkout'}
               </Text>
+              <Ionicons name="arrow-forward" size={20} color="#fff" />
             </TouchableOpacity>
           </View>
         )}
@@ -220,47 +228,50 @@ export const NewOrderScreen = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: theme.colors.background,
   },
   content: {
     flex: 1,
-    paddingHorizontal: 10,
-    paddingVertical: 10,
+    paddingHorizontal: theme.spacing.m,
+    paddingVertical: theme.spacing.m,
   },
   menuSection: {
-    marginBottom: 20,
+    flex: 1,
   },
   cartSection: {
-    backgroundColor: '#fff',
-    borderRadius: 8,
-    padding: 12,
-    marginBottom: 10,
+    backgroundColor: theme.colors.card,
+    borderRadius: theme.borderRadius.l,
+    padding: theme.spacing.m,
+    marginTop: theme.spacing.m,
     borderWidth: 1,
-    borderColor: '#e0e0e0',
+    borderColor: theme.colors.border,
+    maxHeight: '50%',
+  },
+  cartListContainer: {
+    flexShrink: 1,
   },
   sectionTitle: {
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: 'bold',
-    color: '#333',
-    marginBottom: 10,
+    color: theme.colors.text,
+    marginBottom: theme.spacing.m,
   },
   menuGrid: {
     justifyContent: 'space-between',
-    marginBottom: 10,
+    marginBottom: theme.spacing.s,
   },
   menuItem: {
     width: '48%',
     backgroundColor: theme.colors.card,
-    borderRadius: 8,
-    padding: 10,
-    marginBottom: 10,
-    borderLeftWidth: 4,
-    borderLeftColor: theme.colors.primary,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.1,
-    shadowRadius: 2,
-    elevation: 2,
+    borderRadius: theme.borderRadius.m,
+    padding: theme.spacing.m,
+    marginBottom: theme.spacing.s,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+  },
+  menuItemActive: {
+    borderColor: theme.colors.primary,
+    backgroundColor: theme.colors.primary + '10',
   },
   menuItemDisabled: {
     opacity: 0.5,
@@ -269,34 +280,37 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   menuItemName: {
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: '600',
-    color: '#333',
-    marginBottom: 6,
+    color: theme.colors.text,
+    marginBottom: theme.spacing.xs,
   },
   menuItemBottom: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+    flexDirection: 'column',
+    justifyContent: 'flex-start',
+    gap: 2,
   },
   menuItemPrice: {
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: 'bold',
-    color: '#8B4513',
+    color: theme.colors.primary,
   },
   menuItemStock: {
-    fontSize: 10,
-    color: '#999',
+    fontSize: 11,
+    color: theme.colors.muted,
   },
   inCartBadge: {
     position: 'absolute',
-    top: 5,
-    right: 5,
+    top: -6,
+    right: -6,
     backgroundColor: theme.colors.primaryDark,
     borderRadius: 12,
     width: 24,
     height: 24,
     justifyContent: 'center',
     alignItems: 'center',
+    borderWidth: 2,
+    borderColor: theme.colors.card,
   },
   inCartBadgeText: {
     color: '#fff',
@@ -306,86 +320,85 @@ const styles = StyleSheet.create({
   cartItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 8,
+    paddingVertical: theme.spacing.s,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: theme.colors.border,
   },
   cartItemInfo: {
     flex: 1,
   },
   cartItemName: {
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: '600',
-    color: '#333',
+    color: theme.colors.text,
   },
   cartItemPrice: {
-    fontSize: 11,
-    color: '#999',
+    fontSize: 12,
+    color: theme.colors.muted,
     marginTop: 2,
   },
   cartItemControl: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    marginHorizontal: 8,
+    gap: 8,
+    marginHorizontal: theme.spacing.s,
   },
-  controlButton: {
-    width: 22,
-    height: 22,
-    borderRadius: 4,
-    backgroundColor: '#f0f0f0',
-    textAlign: 'center',
-    textAlignVertical: 'center',
-    fontSize: 12,
-    fontWeight: 'bold',
-    color: '#666',
+  controlButtonWrapper: {
+    width: 28,
+    height: 28,
+    borderRadius: theme.borderRadius.s,
+    backgroundColor: theme.colors.border,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   cartQuantity: {
     fontWeight: '600',
-    color: '#333',
-    minWidth: 20,
+    color: theme.colors.text,
+    minWidth: 24,
     textAlign: 'center',
   },
   cartItemTotal: {
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: 'bold',
     color: theme.colors.primary,
-    minWidth: 50,
+    minWidth: 60,
     textAlign: 'right',
   },
-  removeButton: {
-    fontSize: 14,
-    color: '#f44336',
-    fontWeight: 'bold',
-    padding: 4,
+  removeButtonWrapper: {
+    padding: theme.spacing.xs,
+    marginLeft: theme.spacing.xs,
   },
   cartSummary: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingVertical: 12,
-    borderTopWidth: 2,
-    borderTopColor: '#8B4513',
-    marginVertical: 10,
+    paddingVertical: theme.spacing.m,
+    borderTopWidth: 1,
+    borderTopColor: theme.colors.border,
+    marginTop: theme.spacing.m,
   },
   totalLabel: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#333',
-  },
-  totalAmount: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#8B4513',
+    color: theme.colors.text,
+  },
+  totalAmount: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: theme.colors.primary,
   },
   checkoutButton: {
     backgroundColor: theme.colors.primary,
-    paddingVertical: 12,
-    borderRadius: 8,
+    paddingVertical: theme.spacing.m,
+    borderRadius: theme.borderRadius.m,
+    flexDirection: 'row',
+    justifyContent: 'center',
     alignItems: 'center',
+    gap: theme.spacing.s,
+    marginTop: theme.spacing.s,
   },
   buttonDisabled: {
-    backgroundColor: '#ccc',
+    backgroundColor: theme.colors.muted,
   },
   checkoutButtonText: {
     color: '#fff',

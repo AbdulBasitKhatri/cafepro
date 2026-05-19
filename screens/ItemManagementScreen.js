@@ -7,9 +7,11 @@ import {
   TouchableOpacity,
   FlatList,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { HeaderBar, FloatingButton } from '../components/HeaderBar';
 import { ItemCard } from '../components/ItemCard';
 import { getItems } from '../utils/storage';
+import theme from '../utils/theme';
 
 export const ItemManagementScreen = ({ navigation }) => {
   const [items, setItems] = useState([]);
@@ -55,6 +57,7 @@ export const ItemManagementScreen = ({ navigation }) => {
         onRefresh={handleRefresh}
         ListEmptyComponent={
           <View style={styles.emptyContainer}>
+            <Ionicons name="cube-outline" size={48} color={theme.colors.muted} style={styles.emptyIcon} />
             <Text style={styles.emptyText}>No items added yet</Text>
             <Text style={styles.emptySubtext}>Tap + to add your first item</Text>
           </View>
@@ -68,10 +71,10 @@ export const ItemManagementScreen = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: theme.colors.background,
   },
   listContainer: {
-    padding: 10,
+    padding: theme.spacing.m,
     paddingBottom: 80,
   },
   emptyContainer: {
@@ -79,14 +82,17 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginTop: 50,
   },
+  emptyIcon: {
+    marginBottom: theme.spacing.m,
+  },
   emptyText: {
     fontSize: 18,
-    color: '#999',
-    fontWeight: '500',
+    color: theme.colors.text,
+    fontWeight: 'bold',
   },
   emptySubtext: {
     fontSize: 14,
-    color: '#ccc',
-    marginTop: 8,
+    color: theme.colors.muted,
+    marginTop: theme.spacing.s,
   },
 });

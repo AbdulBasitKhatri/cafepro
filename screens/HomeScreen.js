@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   ScrollView,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { HeaderBar } from '../components/HeaderBar';
 import theme from '../utils/theme';
 
@@ -16,48 +17,48 @@ export const HomeScreen = ({ navigation }) => {
       title: 'New Order',
       subtitle: 'Create a new order',
       screen: 'NewOrder',
-      icon: '🛒',
-      color: '#4CAF50',
+      icon: 'cart-outline',
+      color: theme.colors.primary,
     },
     {
       id: 2,
       title: 'Orders History',
       subtitle: 'View past orders',
       screen: 'OrderHistory',
-      icon: '📋',
-      color: '#2196F3',
+      icon: 'receipt-outline',
+      color: theme.colors.accent,
     },
     {
       id: 3,
       title: 'Item Management',
       subtitle: 'Add, edit, delete items',
       screen: 'ItemManagement',
-      icon: '📦',
-      color: '#FF9800',
+      icon: 'cube-outline',
+      color: theme.colors.warning,
     },
     {
       id: 4,
       title: 'Stock Management',
       subtitle: 'Update stock levels',
       screen: 'StockManagement',
-      icon: '📊',
-      color: '#f44336',
+      icon: 'bar-chart-outline',
+      color: theme.colors.success,
     },
   ];
 
   const MenuItem = ({ item }) => (
     <TouchableOpacity
-      style={[styles.menuCard, { borderBottomColor: item.color }]}
+      style={styles.menuCard}
       onPress={() => navigation.navigate(item.screen)}
     >
-      <View style={[styles.iconContainer, { backgroundColor: item.color }]}>
-        <Text style={styles.icon}>{item.icon}</Text>
+      <View style={[styles.iconContainer, { backgroundColor: item.color + '20' }]}>
+        <Ionicons name={item.icon} size={28} color={item.color} />
       </View>
       <View style={styles.menuContent}>
         <Text style={styles.menuTitle}>{item.title}</Text>
         <Text style={styles.menuSubtitle}>{item.subtitle}</Text>
       </View>
-      <Text style={styles.arrow}>›</Text>
+      <Ionicons name="chevron-forward" size={24} color={theme.colors.muted} />
     </TouchableOpacity>
   );
 
@@ -82,7 +83,10 @@ export const HomeScreen = ({ navigation }) => {
         </View>
 
         <View style={styles.infoCard}>
-          <Text style={styles.infoTitle}>Quick Tips</Text>
+          <View style={styles.infoHeader}>
+            <Ionicons name="information-circle-outline" size={20} color={theme.colors.primary} />
+            <Text style={styles.infoTitle}>Quick Tips</Text>
+          </View>
           <Text style={styles.infoText}>
             • Use New Order to create orders and generate receipts{'\n'}
             • Check Orders History to review past transactions{'\n'}
@@ -98,93 +102,87 @@ export const HomeScreen = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: theme.colors.background,
   },
   content: {
     flex: 1,
-    padding: 16,
+    padding: theme.spacing.m,
   },
   welcomeSection: {
-    backgroundColor: '#fff',
-    borderRadius: 8,
-    padding: 16,
-    marginBottom: 20,
-    borderLeftWidth: 4,
-    borderLeftColor: '#8B4513',
+    backgroundColor: theme.colors.card,
+    borderRadius: theme.borderRadius.l,
+    padding: theme.spacing.l,
+    marginBottom: theme.spacing.l,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
   },
   welcomeTitle: {
-    fontSize: 18,
+    fontSize: 22,
     fontWeight: 'bold',
-    color: '#333',
-    marginBottom: 6,
+    color: theme.colors.text,
+    marginBottom: theme.spacing.s,
   },
   welcomeText: {
-    fontSize: 13,
-    color: '#666',
-    lineHeight: 20,
+    fontSize: 14,
+    color: theme.colors.muted,
+    lineHeight: 22,
   },
   menuGrid: {
-    marginBottom: 20,
+    marginBottom: theme.spacing.l,
+    gap: theme.spacing.m,
   },
   menuCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
-    borderRadius: 8,
-    padding: 16,
-    marginBottom: 12,
-    borderBottomWidth: 4,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 3,
-    elevation: 3,
+    backgroundColor: theme.colors.card,
+    borderRadius: theme.borderRadius.l,
+    padding: theme.spacing.m,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
   },
   iconContainer: {
-    width: 50,
-    height: 50,
-    borderRadius: 10,
+    width: 56,
+    height: 56,
+    borderRadius: theme.borderRadius.m,
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 12,
-  },
-  icon: {
-    fontSize: 24,
+    marginRight: theme.spacing.m,
   },
   menuContent: {
     flex: 1,
   },
   menuTitle: {
-    fontSize: 15,
+    fontSize: 16,
     fontWeight: '600',
-    color: '#333',
-    marginBottom: 2,
+    color: theme.colors.text,
+    marginBottom: 4,
   },
   menuSubtitle: {
-    fontSize: 12,
-    color: '#999',
-  },
-  arrow: {
-    fontSize: 20,
-    color: '#ccc',
+    fontSize: 13,
+    color: theme.colors.muted,
   },
   infoCard: {
-    backgroundColor: '#fff',
-    borderRadius: 8,
-    padding: 16,
-    borderLeftWidth: 4,
-    borderLeftColor: '#2196F3',
-    marginBottom: 20,
+    backgroundColor: theme.colors.card,
+    borderRadius: theme.borderRadius.l,
+    padding: theme.spacing.l,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+    marginBottom: theme.spacing.xl,
+  },
+  infoHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: theme.spacing.s,
+    gap: theme.spacing.s,
   },
   infoTitle: {
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: 'bold',
-    color: '#2196F3',
-    marginBottom: 8,
+    color: theme.colors.primary,
   },
   infoText: {
-    fontSize: 12,
-    color: '#666',
-    lineHeight: 18,
+    fontSize: 13,
+    color: theme.colors.muted,
+    lineHeight: 22,
   },
 });

@@ -7,8 +7,10 @@ import {
   TextInput,
   Alert,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { HeaderBar } from '../components/HeaderBar';
 import { updateItem } from '../utils/storage';
+import theme from '../utils/theme';
 
 export const UpdateStockScreen = ({ navigation, route }) => {
   const { item } = route.params;
@@ -70,7 +72,7 @@ export const UpdateStockScreen = ({ navigation, route }) => {
               onPress={decrement}
               disabled={loading}
             >
-              <Text style={styles.buttonSymbol}>−</Text>
+              <Ionicons name="remove" size={24} color="#fff" />
             </TouchableOpacity>
 
             <TextInput
@@ -80,6 +82,7 @@ export const UpdateStockScreen = ({ navigation, route }) => {
               keyboardType="number-pad"
               editable={!loading}
               placeholder="0"
+              placeholderTextColor={theme.colors.muted}
             />
 
             <TouchableOpacity
@@ -87,7 +90,7 @@ export const UpdateStockScreen = ({ navigation, route }) => {
               onPress={increment}
               disabled={loading}
             >
-              <Text style={styles.buttonSymbol}>+</Text>
+              <Ionicons name="add" size={24} color="#fff" />
             </TouchableOpacity>
           </View>
 
@@ -138,140 +141,135 @@ export const UpdateStockScreen = ({ navigation, route }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: theme.colors.background,
   },
   content: {
     flex: 1,
-    padding: 16,
+    padding: theme.spacing.m,
     justifyContent: 'space-between',
   },
   card: {
-    backgroundColor: '#fff',
-    borderRadius: 8,
-    padding: 20,
-    marginTop: 20,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 3,
-    elevation: 2,
+    backgroundColor: theme.colors.card,
+    borderRadius: theme.borderRadius.l,
+    padding: theme.spacing.l,
+    marginTop: theme.spacing.m,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
   },
   label: {
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: '600',
-    color: '#666',
-    marginBottom: 6,
-    marginTop: 14,
+    color: theme.colors.muted,
+    marginBottom: theme.spacing.xs,
+    marginTop: theme.spacing.m,
   },
   currentStock: {
-    fontSize: 28,
+    fontSize: 32,
     fontWeight: 'bold',
-    color: '#8B4513',
-    marginBottom: 16,
+    color: theme.colors.primary,
+    marginBottom: theme.spacing.l,
   },
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 12,
-    marginVertical: 16,
+    gap: theme.spacing.m,
+    marginVertical: theme.spacing.m,
   },
   decrementButton: {
-    width: 48,
-    height: 48,
-    borderRadius: 8,
-    backgroundColor: '#f44336',
+    width: 56,
+    height: 56,
+    borderRadius: theme.borderRadius.m,
+    backgroundColor: theme.colors.danger,
     justifyContent: 'center',
     alignItems: 'center',
   },
   incrementButton: {
-    width: 48,
-    height: 48,
-    borderRadius: 8,
-    backgroundColor: '#4CAF50',
+    width: 56,
+    height: 56,
+    borderRadius: theme.borderRadius.m,
+    backgroundColor: theme.colors.success,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  buttonSymbol: {
-    color: '#fff',
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
   quantityInput: {
     width: 100,
-    height: 48,
+    height: 56,
     borderWidth: 2,
-    borderColor: '#8B4513',
-    borderRadius: 8,
+    borderColor: theme.colors.primary,
+    borderRadius: theme.borderRadius.m,
     textAlign: 'center',
-    fontSize: 20,
+    fontSize: 24,
     fontWeight: 'bold',
-    color: '#333',
+    color: theme.colors.text,
+    backgroundColor: theme.colors.background,
   },
   changeIndicator: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: '#f5f5f5',
-    borderRadius: 6,
-    padding: 12,
-    marginTop: 16,
+    backgroundColor: theme.colors.background,
+    borderRadius: theme.borderRadius.m,
+    padding: theme.spacing.m,
+    marginTop: theme.spacing.l,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
   },
   changeLabel: {
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: '600',
-    color: '#666',
+    color: theme.colors.muted,
   },
   changeValue: {
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: 'bold',
-    color: '#333',
+    color: theme.colors.text,
   },
   increaseText: {
-    color: '#4CAF50',
+    color: theme.colors.success,
   },
   decreaseText: {
-    color: '#f44336',
+    color: theme.colors.danger,
   },
   actions: {
-    gap: 10,
-    marginBottom: 10,
+    gap: theme.spacing.s,
+    marginBottom: theme.spacing.m,
   },
   resetButton: {
-    backgroundColor: '#FF9800',
-    paddingVertical: 12,
-    borderRadius: 8,
+    backgroundColor: theme.colors.warning,
+    paddingVertical: theme.spacing.m,
+    borderRadius: theme.borderRadius.m,
     alignItems: 'center',
   },
   resetButtonText: {
     color: '#fff',
-    fontSize: 14,
-    fontWeight: '600',
-  },
-  updateButton: {
-    backgroundColor: '#8B4513',
-    paddingVertical: 14,
-    borderRadius: 8,
-    alignItems: 'center',
-  },
-  buttonDisabled: {
-    backgroundColor: '#ccc',
-  },
-  updateButtonText: {
-    color: '#fff',
     fontSize: 15,
     fontWeight: '600',
   },
+  updateButton: {
+    backgroundColor: theme.colors.primary,
+    paddingVertical: theme.spacing.m,
+    borderRadius: theme.borderRadius.m,
+    alignItems: 'center',
+  },
+  buttonDisabled: {
+    backgroundColor: theme.colors.muted,
+  },
+  updateButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
+  },
   cancelButton: {
-    paddingVertical: 12,
-    borderRadius: 8,
+    paddingVertical: theme.spacing.m,
+    borderRadius: theme.borderRadius.m,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: theme.colors.border,
   },
   cancelButtonText: {
-    color: '#666',
-    fontSize: 14,
+    color: theme.colors.muted,
+    fontSize: 15,
     fontWeight: '600',
   },
 });

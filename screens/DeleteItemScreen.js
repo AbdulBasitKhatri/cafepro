@@ -6,8 +6,10 @@ import {
   TouchableOpacity,
   Alert,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { HeaderBar } from '../components/HeaderBar';
 import { deleteItem } from '../utils/storage';
+import theme from '../utils/theme';
 
 export const DeleteItemScreen = ({ navigation, route }) => {
   const { item } = route.params;
@@ -40,7 +42,7 @@ export const DeleteItemScreen = ({ navigation, route }) => {
       <HeaderBar title="Delete Item" />
       <View style={styles.content}>
         <View style={styles.confirmCard}>
-          <Text style={styles.warningIcon}>⚠️</Text>
+          <Ionicons name="warning" size={56} color={theme.colors.danger} style={styles.warningIcon} />
           <Text style={styles.title}>Delete Item?</Text>
           <Text style={styles.message}>
             You are about to delete the item:
@@ -82,77 +84,80 @@ export const DeleteItemScreen = ({ navigation, route }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: theme.colors.background,
   },
   content: {
     flex: 1,
-    padding: 16,
+    padding: theme.spacing.m,
     justifyContent: 'space-between',
   },
   confirmCard: {
-    backgroundColor: '#fff',
-    borderRadius: 8,
-    padding: 20,
+    backgroundColor: theme.colors.card,
+    borderRadius: theme.borderRadius.l,
+    padding: theme.spacing.xl,
     alignItems: 'center',
     marginTop: 40,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
   },
   warningIcon: {
-    fontSize: 48,
-    marginBottom: 16,
+    marginBottom: theme.spacing.m,
   },
   title: {
-    fontSize: 20,
+    fontSize: 22,
     fontWeight: 'bold',
-    color: '#f44336',
-    marginBottom: 12,
+    color: theme.colors.danger,
+    marginBottom: theme.spacing.s,
   },
   message: {
-    fontSize: 14,
-    color: '#666',
-    marginBottom: 16,
+    fontSize: 15,
+    color: theme.colors.muted,
+    marginBottom: theme.spacing.m,
   },
   itemInfo: {
-    backgroundColor: '#f5f5f5',
-    borderRadius: 6,
-    padding: 12,
+    backgroundColor: theme.colors.background,
+    borderRadius: theme.borderRadius.m,
+    padding: theme.spacing.m,
     width: '100%',
-    marginVertical: 16,
+    marginVertical: theme.spacing.m,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
   },
   itemName: {
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: 'bold',
-    color: '#333',
+    color: theme.colors.text,
     marginBottom: 6,
   },
   itemDetails: {
-    fontSize: 13,
-    color: '#666',
+    fontSize: 14,
+    color: theme.colors.muted,
     marginVertical: 2,
   },
   warning: {
-    fontSize: 12,
-    color: '#f44336',
+    fontSize: 13,
+    color: theme.colors.danger,
     fontStyle: 'italic',
   },
   buttons: {
-    gap: 12,
-    marginBottom: 20,
+    gap: theme.spacing.m,
+    marginBottom: theme.spacing.l,
   },
   cancelButton: {
-    backgroundColor: '#2196F3',
-    paddingVertical: 14,
-    borderRadius: 8,
+    backgroundColor: theme.colors.border,
+    paddingVertical: theme.spacing.m,
+    borderRadius: theme.borderRadius.m,
     alignItems: 'center',
   },
   cancelButtonText: {
-    color: '#fff',
+    color: theme.colors.text,
     fontSize: 16,
     fontWeight: '600',
   },
   deleteButton: {
-    backgroundColor: '#f44336',
-    paddingVertical: 14,
-    borderRadius: 8,
+    backgroundColor: theme.colors.danger,
+    paddingVertical: theme.spacing.m,
+    borderRadius: theme.borderRadius.m,
     alignItems: 'center',
   },
   deleteButtonText: {

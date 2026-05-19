@@ -6,6 +6,7 @@ import {
   StyleSheet,
   FlatList,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import theme from '../utils/theme';
 
 export const OrderHistoryItem = ({ order, onViewDetails }) => {
@@ -31,14 +32,14 @@ export const OrderHistoryItem = ({ order, onViewDetails }) => {
         <Text style={styles.itemCount}>
           Items: {order.items.length}
         </Text>
-        <Text style={styles.preview}>
+        <Text style={styles.preview} numberOfLines={1}>
           {order.items.map(i => i.name).join(', ')}
         </Text>
       </View>
 
       <View style={styles.footer}>
         <Text style={styles.total}>Total: Rs. {total.toFixed(2)}</Text>
-        <Text style={styles.arrow}>›</Text>
+        <Ionicons name="chevron-forward" size={20} color={theme.colors.muted} />
       </View>
     </TouchableOpacity>
   );
@@ -55,6 +56,7 @@ export const OrderHistoryList = ({ orders, onViewDetails }) => {
       contentContainerStyle={styles.listContainer}
       ListEmptyComponent={
         <View style={styles.emptyContainer}>
+          <Ionicons name="receipt-outline" size={48} color={theme.colors.muted} style={styles.emptyIcon} />
           <Text style={styles.emptyText}>No orders yet</Text>
         </View>
       }
@@ -64,73 +66,66 @@ export const OrderHistoryList = ({ orders, onViewDetails }) => {
 
 const styles = StyleSheet.create({
   listContainer: {
-    padding: 10,
-    paddingBottom: 20,
+    padding: theme.spacing.m,
+    paddingBottom: theme.spacing.xl,
   },
   orderCard: {
     backgroundColor: theme.colors.card,
-    borderRadius: 8,
-    padding: 15,
-    marginBottom: 12,
-    borderLeftWidth: 4,
-    borderLeftColor: theme.colors.primary,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 3,
-    elevation: 3,
+    borderRadius: theme.borderRadius.m,
+    padding: theme.spacing.m,
+    marginBottom: theme.spacing.s,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 10,
+    marginBottom: theme.spacing.s,
   },
   orderId: {
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: 'bold',
-    color: '#333',
+    color: theme.colors.text,
   },
   date: {
-    fontSize: 12,
-    color: '#999',
+    fontSize: 13,
+    color: theme.colors.muted,
   },
   itemsPreview: {
-    marginBottom: 10,
+    marginBottom: theme.spacing.m,
   },
   itemCount: {
-    fontSize: 12,
-    color: '#666',
+    fontSize: 13,
+    color: theme.colors.muted,
     marginBottom: 4,
   },
   preview: {
-    fontSize: 13,
-    color: '#333',
-    maxHeight: 40,
+    fontSize: 14,
+    color: theme.colors.text,
   },
   footer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     borderTopWidth: 1,
-    borderTopColor: '#eee',
-    paddingTop: 10,
+    borderTopColor: theme.colors.border,
+    paddingTop: theme.spacing.m,
   },
   total: {
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: 'bold',
     color: theme.colors.primary,
-  },
-  arrow: {
-    fontSize: 18,
-    color: '#999',
   },
   emptyContainer: {
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 50,
   },
+  emptyIcon: {
+    marginBottom: theme.spacing.s,
+  },
   emptyText: {
     fontSize: 16,
-    color: '#999',
+    color: theme.colors.muted,
   },
 });

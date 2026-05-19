@@ -8,12 +8,13 @@ import {
   Alert,
   Share,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { HeaderBar } from '../components/HeaderBar';
-import { generateReceipt, formatCurrency } from '../utils/receipt';
+import { generateReceipt } from '../utils/receipt';
 import theme from '../utils/theme';
 
 export const ReceiptScreen = ({ navigation, route }) => {
-  const { order, receipt } = route.params;
+  const { order } = route.params;
   const [loading, setLoading] = useState(false);
 
   const total = order.items.reduce(
@@ -128,6 +129,7 @@ export const ReceiptScreen = ({ navigation, route }) => {
           onPress={handleShare}
           disabled={loading}
         >
+          <Ionicons name="share-social-outline" size={18} color="#fff" />
           <Text style={styles.buttonText}>Share</Text>
         </TouchableOpacity>
 
@@ -136,6 +138,7 @@ export const ReceiptScreen = ({ navigation, route }) => {
           onPress={handlePrint}
           disabled={loading}
         >
+          <Ionicons name="print-outline" size={18} color="#fff" />
           <Text style={styles.buttonText}>Print</Text>
         </TouchableOpacity>
 
@@ -144,6 +147,7 @@ export const ReceiptScreen = ({ navigation, route }) => {
           onPress={handleNewOrder}
           disabled={loading}
         >
+          <Ionicons name="add-circle-outline" size={18} color="#fff" />
           <Text style={styles.buttonText}>New Order</Text>
         </TouchableOpacity>
       </View>
@@ -154,149 +158,154 @@ export const ReceiptScreen = ({ navigation, route }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: theme.colors.background,
   },
   content: {
     flex: 1,
-    padding: 16,
+    padding: theme.spacing.m,
   },
   receiptCard: {
     backgroundColor: theme.colors.card,
-    borderRadius: 8,
-    padding: 20,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
+    borderRadius: theme.borderRadius.l,
+    padding: theme.spacing.xl,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
   },
   receiptHeader: {
     alignItems: 'center',
-    marginBottom: 16,
+    marginBottom: theme.spacing.l,
   },
   receiptTitle: {
     fontSize: 24,
     fontWeight: 'bold',
     color: theme.colors.primary,
+    letterSpacing: 2,
   },
   receiptSubtitle: {
     fontSize: 14,
-    color: '#999',
-    marginTop: 4,
+    color: theme.colors.muted,
+    marginTop: theme.spacing.xs,
   },
   section: {
-    marginVertical: 8,
+    marginVertical: theme.spacing.s,
   },
   sectionTitle: {
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: 'bold',
-    color: '#333',
-    marginBottom: 8,
+    color: theme.colors.text,
+    marginBottom: theme.spacing.m,
   },
   infoRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 6,
+    marginBottom: theme.spacing.s,
   },
   infoLabel: {
-    fontSize: 12,
-    color: '#666',
+    fontSize: 13,
+    color: theme.colors.muted,
   },
   infoValue: {
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: '500',
-    color: '#333',
+    color: theme.colors.text,
   },
   divider: {
     height: 1,
-    backgroundColor: '#eee',
-    marginVertical: 12,
+    backgroundColor: theme.colors.border,
+    marginVertical: theme.spacing.m,
+    borderStyle: 'dashed',
   },
   itemRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 8,
+    marginBottom: theme.spacing.m,
   },
   itemDetails: {
     flex: 1,
   },
   itemName: {
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: '500',
-    color: '#333',
-    marginBottom: 2,
+    color: theme.colors.text,
+    marginBottom: 4,
   },
   itemQuantity: {
-    fontSize: 11,
-    color: '#999',
+    fontSize: 12,
+    color: theme.colors.muted,
   },
   itemTotal: {
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: '600',
-    color: '#8B4513',
+    color: theme.colors.primary,
   },
   summaryRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 6,
+    marginBottom: theme.spacing.s,
   },
   summaryLabel: {
-    fontSize: 12,
-    color: '#666',
+    fontSize: 13,
+    color: theme.colors.muted,
   },
   summaryValue: {
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: '500',
-    color: '#333',
+    color: theme.colors.text,
   },
   totalRow: {
-    marginTop: 8,
-    paddingTop: 8,
+    marginTop: theme.spacing.s,
+    paddingTop: theme.spacing.s,
     borderTopWidth: 1,
-    borderTopColor: '#eee',
+    borderTopColor: theme.colors.border,
   },
   totalLabel: {
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: 'bold',
-    color: '#333',
+    color: theme.colors.text,
   },
   totalValue: {
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: 'bold',
     color: theme.colors.primary,
   },
   footer: {
     alignItems: 'center',
-    marginTop: 8,
+    marginTop: theme.spacing.l,
   },
   footerText: {
-    fontSize: 12,
-    color: '#999',
+    fontSize: 13,
+    color: theme.colors.muted,
     marginVertical: 2,
   },
   actionButtons: {
     flexDirection: 'row',
-    padding: 12,
-    gap: 8,
+    padding: theme.spacing.m,
+    gap: theme.spacing.m,
+    backgroundColor: theme.colors.background,
+    borderTopWidth: 1,
+    borderTopColor: theme.colors.border,
   },
   button: {
     flex: 1,
-    paddingVertical: 12,
-    borderRadius: 6,
+    flexDirection: 'row',
+    paddingVertical: theme.spacing.m,
+    borderRadius: theme.borderRadius.m,
     alignItems: 'center',
+    justifyContent: 'center',
+    gap: theme.spacing.xs,
   },
   shareButton: {
-    backgroundColor: '#2196F3',
+    backgroundColor: theme.colors.accent,
   },
   printButton: {
-    backgroundColor: '#FF9800',
+    backgroundColor: theme.colors.warning,
   },
   newOrderButton: {
-    backgroundColor: '#4CAF50',
+    backgroundColor: theme.colors.primary,
   },
   buttonText: {
     color: '#fff',
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: '600',
   },
 });

@@ -6,11 +6,12 @@ import {
   TouchableOpacity,
   TextInput,
   Alert,
-  ScrollView,
   FlatList,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { HeaderBar } from '../components/HeaderBar';
 import { getItems, updateItem } from '../utils/storage';
+import theme from '../utils/theme';
 
 export const StockManagementScreen = ({ navigation }) => {
   const [items, setItems] = useState([]);
@@ -60,7 +61,7 @@ export const StockManagementScreen = ({ navigation }) => {
           style={styles.minusButton}
           onPress={() => handleStockChange(item, item.quantity - 1)}
         >
-          <Text style={styles.buttonSymbol}>−</Text>
+          <Ionicons name="remove" size={20} color="#fff" />
         </TouchableOpacity>
         
         <TextInput
@@ -77,7 +78,7 @@ export const StockManagementScreen = ({ navigation }) => {
           style={styles.plusButton}
           onPress={() => handleStockChange(item, item.quantity + 1)}
         >
-          <Text style={styles.buttonSymbol}>+</Text>
+          <Ionicons name="add" size={20} color="#fff" />
         </TouchableOpacity>
       </View>
     </View>
@@ -91,12 +92,13 @@ export const StockManagementScreen = ({ navigation }) => {
       />
       
       <View style={styles.searchContainer}>
+        <Ionicons name="search" size={20} color={theme.colors.muted} style={styles.searchIcon} />
         <TextInput
           style={styles.searchInput}
           placeholder="Search items..."
           value={searchText}
           onChangeText={setSearchText}
-          placeholderTextColor="#999"
+          placeholderTextColor={theme.colors.muted}
         />
       </View>
 
@@ -109,6 +111,7 @@ export const StockManagementScreen = ({ navigation }) => {
         onRefresh={handleRefresh}
         ListEmptyComponent={
           <View style={styles.emptyContainer}>
+            <Ionicons name="alert-circle-outline" size={48} color={theme.colors.muted} style={styles.emptyIcon} />
             <Text style={styles.emptyText}>
               {items.length === 0 ? 'No items added yet' : 'No items found'}
             </Text>
@@ -122,97 +125,103 @@ export const StockManagementScreen = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: theme.colors.background,
   },
   searchContainer: {
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    backgroundColor: '#fff',
+    paddingHorizontal: theme.spacing.m,
+    paddingVertical: theme.spacing.s,
+    backgroundColor: theme.colors.background,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: theme.colors.border,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  searchIcon: {
+    position: 'absolute',
+    left: theme.spacing.m + 12,
+    zIndex: 1,
   },
   searchInput: {
-    backgroundColor: '#f0f0f0',
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    fontSize: 14,
-    color: '#333',
+    flex: 1,
+    backgroundColor: theme.colors.card,
+    borderRadius: theme.borderRadius.m,
+    paddingHorizontal: 40,
+    paddingVertical: 12,
+    fontSize: 15,
+    color: theme.colors.text,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
   },
   listContainer: {
-    padding: 10,
+    padding: theme.spacing.m,
   },
   itemContainer: {
-    backgroundColor: '#fff',
-    borderRadius: 8,
-    padding: 15,
-    marginBottom: 12,
+    backgroundColor: theme.colors.card,
+    borderRadius: theme.borderRadius.m,
+    padding: theme.spacing.m,
+    marginBottom: theme.spacing.s,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 3,
-    elevation: 2,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
   },
   itemInfo: {
     flex: 1,
   },
   itemName: {
-    fontSize: 15,
+    fontSize: 16,
     fontWeight: '600',
-    color: '#333',
+    color: theme.colors.text,
     marginBottom: 4,
   },
   itemCategory: {
-    fontSize: 12,
-    color: '#999',
+    fontSize: 13,
+    color: theme.colors.muted,
   },
   stockControl: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: theme.spacing.s,
   },
   minusButton: {
     width: 36,
     height: 36,
-    borderRadius: 6,
-    backgroundColor: '#f44336',
+    borderRadius: theme.borderRadius.s,
+    backgroundColor: theme.colors.danger,
     justifyContent: 'center',
     alignItems: 'center',
   },
   plusButton: {
     width: 36,
     height: 36,
-    borderRadius: 6,
-    backgroundColor: '#4CAF50',
+    borderRadius: theme.borderRadius.s,
+    backgroundColor: theme.colors.success,
     justifyContent: 'center',
     alignItems: 'center',
-  },
-  buttonSymbol: {
-    color: '#fff',
-    fontSize: 18,
-    fontWeight: 'bold',
   },
   stockInput: {
     width: 50,
     height: 36,
     borderWidth: 1,
-    borderColor: '#ddd',
-    borderRadius: 6,
+    borderColor: theme.colors.border,
+    borderRadius: theme.borderRadius.s,
     textAlign: 'center',
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: '600',
-    color: '#333',
+    color: theme.colors.text,
+    backgroundColor: theme.colors.background,
   },
   emptyContainer: {
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 50,
   },
+  emptyIcon: {
+    marginBottom: theme.spacing.s,
+  },
   emptyText: {
     fontSize: 16,
-    color: '#999',
+    color: theme.colors.muted,
   },
 });

@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { HeaderBar } from '../components/HeaderBar';
 import { addItem, updateItem } from '../utils/storage';
+import theme from '../utils/theme';
 
 export const AddItemScreen = ({ navigation, route }) => {
   const isEditing = route.params?.item;
@@ -65,6 +66,7 @@ export const AddItemScreen = ({ navigation, route }) => {
           <TextInput
             style={styles.input}
             placeholder="Enter item name"
+            placeholderTextColor={theme.colors.muted}
             value={name}
             onChangeText={setName}
             editable={!loading}
@@ -76,6 +78,7 @@ export const AddItemScreen = ({ navigation, route }) => {
           <TextInput
             style={styles.input}
             placeholder="Enter price"
+            placeholderTextColor={theme.colors.muted}
             value={price}
             onChangeText={setPrice}
             keyboardType="decimal-pad"
@@ -88,6 +91,7 @@ export const AddItemScreen = ({ navigation, route }) => {
           <TextInput
             style={styles.input}
             placeholder="Enter stock quantity"
+            placeholderTextColor={theme.colors.muted}
             value={quantity}
             onChangeText={setQuantity}
             keyboardType="number-pad"
@@ -146,64 +150,65 @@ export const AddItemScreen = ({ navigation, route }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: theme.colors.background,
   },
   form: {
     flex: 1,
-    padding: 16,
+    padding: theme.spacing.m,
   },
   inputGroup: {
-    marginBottom: 20,
+    marginBottom: theme.spacing.l,
   },
   label: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#333',
-    marginBottom: 8,
+    color: theme.colors.text,
+    marginBottom: theme.spacing.s,
   },
   input: {
-    backgroundColor: '#fff',
+    backgroundColor: theme.colors.card,
     borderWidth: 1,
-    borderColor: '#ddd',
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-    fontSize: 14,
-    color: '#333',
+    borderColor: theme.colors.border,
+    borderRadius: theme.borderRadius.m,
+    paddingHorizontal: theme.spacing.m,
+    paddingVertical: theme.spacing.m,
+    fontSize: 15,
+    color: theme.colors.text,
   },
   categoryContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 8,
+    gap: theme.spacing.s,
   },
   categoryButton: {
-    paddingHorizontal: 12,
-    paddingVertical: 8,
+    paddingHorizontal: theme.spacing.m,
+    paddingVertical: theme.spacing.s,
     borderWidth: 1,
-    borderColor: '#8B4513',
-    borderRadius: 6,
-    backgroundColor: '#fff',
+    borderColor: theme.colors.border,
+    borderRadius: theme.borderRadius.m,
+    backgroundColor: theme.colors.card,
   },
   categoryButtonActive: {
-    backgroundColor: '#8B4513',
+    backgroundColor: theme.colors.primary,
+    borderColor: theme.colors.primary,
   },
   categoryButtonText: {
-    fontSize: 12,
-    color: '#8B4513',
+    fontSize: 13,
+    color: theme.colors.text,
     fontWeight: '500',
   },
   categoryButtonTextActive: {
     color: '#fff',
   },
   button: {
-    backgroundColor: '#8B4513',
-    paddingVertical: 14,
-    borderRadius: 8,
+    backgroundColor: theme.colors.primary,
+    paddingVertical: theme.spacing.m,
+    borderRadius: theme.borderRadius.m,
     alignItems: 'center',
-    marginTop: 10,
+    marginTop: theme.spacing.m,
   },
   buttonDisabled: {
-    backgroundColor: '#ccc',
+    backgroundColor: theme.colors.muted,
   },
   buttonText: {
     color: '#fff',
@@ -211,16 +216,17 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   cancelButton: {
-    paddingVertical: 12,
-    borderRadius: 8,
+    paddingVertical: theme.spacing.m,
+    borderRadius: theme.borderRadius.m,
     alignItems: 'center',
-    marginTop: 10,
+    marginTop: theme.spacing.s,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: theme.colors.border,
+    marginBottom: theme.spacing.xl,
   },
   cancelButtonText: {
-    color: '#666',
-    fontSize: 14,
+    color: theme.colors.muted,
+    fontSize: 15,
     fontWeight: '500',
   },
 });
