@@ -11,12 +11,17 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
-      }
+      },
+      "package": "com.abdulbasitbasitabdul.cafepro"
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "7688ad79-a9ae-42d3-8cbd-ae60b8924dd4"
+      }
     }
   }
 }
